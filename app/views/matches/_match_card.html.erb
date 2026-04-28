@@ -1,0 +1,12 @@
+<%= link_to match_path(match), class: "match-card #{"match-card--active" if match.active?} #{"match-card--your-turn" if match.active? && match.turn_of?(current_user)}" do %>
+  <div class="match-card__header">
+    <span class="match-card__name"><%= match.name %></span>
+    <span class="match-card__status"><%= match.status.humanize %></span>
+  </div>
+  <div class="match-card__meta">
+    <span class="match-card__moves"><%= match.moves.size %> moves</span>
+    <% if match.active? && match.turn_of?(current_user) %>
+      <span class="match-card__badge">Your turn</span>
+    <% end %>
+  </div>
+<% end %>

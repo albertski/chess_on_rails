@@ -1,0 +1,5 @@
+<% flash.each do |type, message| %>
+  <div class="flash flash--<%= type %>" role="alert" data-controller="flash" data-action="animationend->flash#remove">
+    <%= message %>
+  </div>
+<% end %>

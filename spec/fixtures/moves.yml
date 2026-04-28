@@ -1,0 +1,8 @@
+e2_to_e4:
+  match_id: <%= ActiveRecord::FixtureSet.identify(:active_match) %>
+  user_id: <%= ActiveRecord::FixtureSet.identify(:alice) %>
+  from_coord: "e2"
+  to_coord: "e4"
+  notation: "e4"
+  castled: false
+  en_passant: false
