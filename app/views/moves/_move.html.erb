@@ -1,0 +1,5 @@
+<div class="move-entry" id="move_<%= move.id %>">
+  <span class="move-entry__notation"><%= move.notation.presence || "#{move.from_coord}→#{move.to_coord}" %></span>
+  <span class="move-entry__user"><%= move.user.username %></span>
+  <span class="move-entry__time"><%= move.friendly_time %></span>
+</div>

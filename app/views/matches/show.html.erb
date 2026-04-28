@@ -1,0 +1,54 @@
+<% content_for :title, @match.name %>
+
+<%# Per-user channel for targeted board/move updates; match channel for resign/draw/status %>
+<% if current_user %>
+  <%= turbo_stream_from "match_#{@match.id}_user_#{current_user.id}" %>
+<% end %>
+<%= turbo_stream_from "match_#{@match.id}" %>
+
+<div class="game-layout">
+  <aside class="game-sidebar">
+    <div class="game-info">
+      <h1 class="game-info__title"><%= @match.name %></h1>
+      <p class="game-info__outcome"><%= @match.outcome %></p>
+
+      <div class="players">
+        <div class="player <%= "player--active" if @match.active? && @match.side_to_move == :black %>">
+          <span class="player__color player__color--black"></span>
+          <span class="player__name"><%= @match.black&.username || "Open" %></span>
+        </div>
+        <div class="player <%= "player--active" if @match.active? && @match.side_to_move == :white %>">
+          <span class="player__color player__color--white"></span>
+          <span class="player__name"><%= @match.white&.username || "Open" %></span>
+        </div>
+      </div>
+    </div>
+
+    <% if @match.active? && current_user %>
+      <div class="game-actions">
+        <% if @match.draw_offerer && @match.draw_offerer != current_user %>
+          <p class="game-actions__notice">Your opponent offered a draw.</p>
+          <%= button_to "Accept Draw", accept_draw_match_path(@match), method: :post, class: "btn btn--primary btn--small" %>
+          <%= button_to "Decline Draw", decline_draw_match_path(@match), method: :post, class: "btn btn--small" %>
+        <% elsif @match.users.include?(current_user) %>
+          <%= button_to "Offer Draw", offer_draw_match_path(@match), method: :post, class: "btn btn--small" %>
+          <%= button_to "Resign", resign_match_path(@match), method: :post, class: "btn btn--danger btn--small",
+              data: { turbo_confirm: "Are you sure you want to resign?" } %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="move-history">
+      <h2 class="move-history__title">Moves</h2>
+      <div class="move-history__list" id="moves">
+        <% @moves.each do |move| %>
+          <%= render "moves/move", move: move %>
+        <% end %>
+      </div>
+    </div>
+  </aside>
+
+  <div class="board-container">
+    <%= render "matches/board", match: @match %>
+  </div>
+</div>

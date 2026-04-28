@@ -1,0 +1,5 @@
+alice_session:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:alice) %>
+  token: "alice_test_token_abc123"
+  ip_address: "127.0.0.1"
+  user_agent: "Test Browser"

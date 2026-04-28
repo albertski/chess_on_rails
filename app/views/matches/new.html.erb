@@ -1,0 +1,25 @@
+<% content_for :title, "New Game" %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="auth-card__title">Challenge a Player</h1>
+
+    <%= form_with url: matches_path, class: "form" do |f| %>
+      <div class="form__group">
+        <%= label_tag :opponent_username, "Opponent Username", class: "form__label" %>
+        <%= text_field_tag :opponent_username, nil, class: "form__input", autofocus: true, required: true, list: "users-list" %>
+        <datalist id="users-list">
+          <% @users.each do |user| %>
+            <option value="<%= user.username %>">
+          <% end %>
+        </datalist>
+      </div>
+
+      <%= submit_tag "Start Game", class: "btn btn--primary btn--full" %>
+    <% end %>
+
+    <p class="auth-card__footer">
+      <%= link_to "← Back to games", matches_path %>
+    </p>
+  </div>
+</div>

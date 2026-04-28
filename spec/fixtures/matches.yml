@@ -1,0 +1,13 @@
+active_match:
+  status: 1
+  name: "alice vs bob"
+
+pending_match:
+  status: 0
+  name: "alice vs charlie"
+
+completed_match:
+  status: 2
+  name: "bob vs charlie"
+  result: "Checkmate"
+  winning_user_id: <%= ActiveRecord::FixtureSet.identify(:bob) %>

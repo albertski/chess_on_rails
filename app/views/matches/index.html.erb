@@ -1,0 +1,33 @@
+<% content_for :title, "My Games" %>
+
+<div class="page-header">
+  <h1 class="page-header__title">My Games</h1>
+  <%= link_to "New Game", new_match_path, class: "btn btn--primary" %>
+</div>
+
+<% if @my_matches.any? %>
+  <section class="matches-section">
+    <h2 class="matches-section__title">Your Games</h2>
+    <div class="matches-list">
+      <% @my_matches.each do |match| %>
+        <%= render "matches/match_card", match: match %>
+      <% end %>
+    </div>
+  </section>
+<% else %>
+  <div class="blank-slate">
+    <p class="blank-slate__text">You have no games yet.</p>
+    <%= link_to "Start a Game", new_match_path, class: "btn btn--primary" %>
+  </div>
+<% end %>
+
+<% if @open_matches.any? %>
+  <section class="matches-section">
+    <h2 class="matches-section__title">Open Challenges</h2>
+    <div class="matches-list">
+      <% @open_matches.each do |match| %>
+        <%= render "matches/match_card", match: match %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

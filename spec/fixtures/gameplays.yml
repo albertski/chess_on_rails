@@ -1,0 +1,29 @@
+alice_white_active:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:alice) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:active_match) %>
+  side: 0
+
+bob_black_active:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:bob) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:active_match) %>
+  side: 1
+
+alice_white_pending:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:alice) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:pending_match) %>
+  side: 0
+
+charlie_black_pending:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:charlie) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:pending_match) %>
+  side: 1
+
+bob_white_completed:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:bob) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:completed_match) %>
+  side: 0
+
+charlie_black_completed:
+  user_id: <%= ActiveRecord::FixtureSet.identify(:charlie) %>
+  match_id: <%= ActiveRecord::FixtureSet.identify(:completed_match) %>
+  side: 1

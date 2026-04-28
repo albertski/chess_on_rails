@@ -1,0 +1,10 @@
+<article class="match-card <%= "match-card--active" if match.active? %> <%= "match-card--your-turn" if defined?(current_user) && current_user && match.active? && match.turn_of?(current_user) %>"
+         id="match_<%= match.id %>">
+  <div class="match-card__header">
+    <span class="match-card__name"><%= match.name %></span>
+    <span class="match-card__status"><%= match.status.humanize %></span>
+  </div>
+  <div class="match-card__meta">
+    <span class="match-card__moves"><%= match.moves.size %> moves</span>
+  </div>
+</article>

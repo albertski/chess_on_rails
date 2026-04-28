@@ -1,0 +1,58 @@
+<% player = local_assigns.fetch(:player, current_user) %>
+<% board = match.board %>
+<% is_my_turn = match.active? && player && match.turn_of?(player) %>
+<% my_side = player && match.side_of(player) %>
+<% ranks = my_side == :black ? (1..8).to_a : (1..8).to_a.reverse %>
+
+<div class="chess-board" id="chess_board"
+     data-controller="chess-board"
+     data-chess-board-match-id-value="<%= match.id %>"
+     data-chess-board-my-turn-value="<%= is_my_turn %>"
+     data-chess-board-my-side-value="<%= my_side %>"
+     data-action="click->chess-board#boardClick">
+
+  <div class="chess-board__grid">
+    <% ranks.each do |rank| %>
+      <% files = my_side == :black ? Chess::Position::FILES.reverse : Chess::Position::FILES %>
+      <% files.each do |file| %>
+        <% pos = Chess::Position.new("#{file}#{rank}") %>
+        <% piece = board[pos] %>
+        <% light = (Chess::Position::FILES.index(file) + rank) % 2 == 0 %>
+
+        <div class="chess-square <%= light ? "chess-square--light" : "chess-square--dark" %>"
+             data-coord="<%= pos %>"
+             data-action="pointerdown->chess-board#pointerDown">
+          <% if piece %>
+            <div class="chess-piece chess-piece--<%= piece.side %>"
+                 data-piece="<%= piece.function %>"
+                 data-side="<%= piece.side %>"
+                 draggable="false">
+              <%= chess_piece_svg(piece) %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="chess-board__coords chess-board__coords--files">
+    <% (my_side == :black ? Chess::Position::FILES.reverse : Chess::Position::FILES).each do |file| %>
+      <span><%= file %></span>
+    <% end %>
+  </div>
+
+  <div class="chess-board__coords chess-board__coords--ranks">
+    <% ranks.each do |rank| %>
+      <span><%= rank %></span>
+    <% end %>
+  </div>
+
+  <%# data-turbo-frame="_top" breaks out of the chess_board turbo frame so the redirect works %>
+  <%= form_with url: match_moves_path(match), scope: :move,
+        data: { chess_board_target: "form", turbo_frame: "_top" },
+        class: "chess-board__move-form" do |f| %>
+    <%= f.hidden_field :from_coord, data: { chess_board_target: "fromCoord" } %>
+    <%= f.hidden_field :to_coord, data: { chess_board_target: "toCoord" } %>
+    <%= f.hidden_field :promotion_choice, data: { chess_board_target: "promotionChoice" } %>
+  <% end %>
+</div>
